@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tele-world"
+version = "0.1.0"
+description = "Tele-world: episode-first-frame hand-pose conditioned video inference (action CFG removed)"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate", "attrs", "av", "cattrs", "diffusers>=0.39.0", "einops",
+    "hydra-core", "imageio", "imageio-ffmpeg", "loguru", "numpy",
+    "nvidia-cudnn-frontend", "nvidia-ml-py", "obstore", "omegaconf",
+    "Pillow", "pydantic", "qwen-vl-utils", "safetensors", "scipy",
+    "torch", "torchvision", "transformers>=4.57.1,<5", "tyro", "uv", "torchcodec",
+]
+
+[project.scripts]
+tele-world-infer = "teleworld.cli:main"
+
+# Python imports use `teleworld`; the distribution and CLI use `tele-world`.
+# Bundled configs reference the renamed modules, classes, and internal paths.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["teleworld*"]
+
+[tool.setuptools.package-data]
+"teleworld" = ["hand_pose_stats.json"]
+"teleworld.runtime" = ["**/*.json", "**/*.yaml", "**/*.txt", "**/*.jinja"]

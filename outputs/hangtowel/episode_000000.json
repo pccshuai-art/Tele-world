@@ -1,0 +1,38 @@
+{
+  "dataset_root": "/pangchao/Embodied_World_Models/WorldOracle/data/releases/testset/human_hand/hangtowel/ep000000",
+  "dataset_format": "teleworld",
+  "view": "top_head",
+  "extrinsic_direction": "source_to_reference",
+  "invalid_frame_policy": "stop",
+  "episode_index": 0,
+  "checkpoint_path": "/hhb/ytoon/code/cosmos-framework/outputs/train/cosmos3_action_fd/action_sft/action_fd_humanego_posttrain_edge_15hz_8nodes/checkpoints/iter_000200000/model",
+  "fps": 15,
+  "num_output_frames": 17,
+  "output_size_hw": [
+    480,
+    640
+  ],
+  "output_pixel_format": "yuv420p",
+  "action_chunk_size": 16,
+  "action_normalization": "quantile",
+  "fixed_episode_condition": true,
+  "episode_guidance": 1.0,
+  "num_steps": 30,
+  "guidance": 1.0,
+  "shift": 5.0,
+  "sigma_max": 80.0,
+  "chunks": [
+    {
+      "index": 0,
+      "seed": 0,
+      "prompt": "hangtowel",
+      "source_frame_start": 0,
+      "source_frame_end": 16,
+      "original_source_frame_start": 0,
+      "original_source_frame_end": 16,
+      "first_pose_source_index": 0,
+      "start_timestamp": 0.0,
+      "end_timestamp": 1.0666666666666667
+    }
+  ]
+}
